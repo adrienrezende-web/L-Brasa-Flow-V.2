@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA BRASA FLOW - V2.0 Definitiva</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-top: 4px solid #ff6b35;
+            position: relative;
+        }
+        .hidden { display: none !important; }
+        
+        h1, h2 {
+            text-align: center;
+            color: #ff6b35;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #888;
+            margin-top: -15px;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background-color: #2a2a2a;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+        input:focus { outline: none; border-color: #ff6b35; }
+        
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff6b35;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .btn-primary:hover { background-color: #e55a2b; }
+        
+        .btn-logout {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: transparent;
+            color: #888;
+            border: 1px solid #555;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-logout:hover { color: #fff; border-color: #fff; }
+
+        .task-list { list-style: none; margin-bottom: 20px; }
+        .task-item {
+            background-color: #2a2a2a;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .task-item input[type="checkbox"] {
+            width: 20px; height: 20px; margin-right: 15px; accent-color: #ff6b35; cursor: pointer;
+        }
+        .task-item label { flex-grow: 1; cursor: pointer; font-size: 1.1rem; }
+        
+        .photo-section {
+            background-color: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ff6b35;
+        }
+        .photo-section h3 {
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        .camera-input-wrapper {
+            display: flex;
+            align-items: center;
+            background-color: #1e1e1e;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px dashed #555;
+        }
+        .camera-input-wrapper input[type="file"] { width: 100%; color: #888; font-size: 0.9rem; }
+        
+        .photoStatus {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+        .status-ok { color: #4caf50 !important; }
+
+        .employeePhotoPreview {
+            margin-top: 10px;
+            max-width: 100%;
+            border-radius: 8px;
+            display: none;
+            border: 2px solid #4caf50;
+        }
+
+        .btn-end-shift {
+            width: 100%;
+            padding: 15px;
+            background-color: #333;
+            color: #888;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: not-allowed;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        .btn-end-shift.active {
+            background-color: #4caf50;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .notification-panel {
+            background-color: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .manager-card {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #555;
+        }
+        .manager-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            color: #fff;
+        }
+        .manager-card h3 span.role { color: #ff6b35; font-size: 0.9rem; }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+
+        .btn-view-photo {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+        .btn-view-photo:hover { background-color: #444; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .modal-content {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            border: 2px solid #ff6b35;
+        }
+        .close-modal {
+            color: #fff;
+            font-size: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 15px;
+            background: none;
+            border: none;
+        }
+        .close-modal:hover { color: #ff6b35; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="loginScreen">
+            <h1>LA BRASA FLOW V2.0</h1>
+            <p class="subtitle">Acesso ao Sistema</p>
+            <input type="text" id="usernameInput" placeholder="Usuário (ex: bruna, adrien, betina)" autocomplete="off">
+            <input type="password" id="passwordInput" placeholder="Senha (ex: 123)">
+            <button class="btn-primary" onclick="handleLogin()">Entrar</button>
+        </div>
+
+        <div id="employeeScreen" class="hidden">
+            <button class="btn-logout" onclick="handleLogout()">Sair</button>
+            <h1 id="empNameTitle" style="text-transform: capitalize; color: #fff;">Nome</h1>
+            <p class="subtitle" style="color: #ff6b35; font-weight: bold;">Seu Checklist de Fechamento</p>
+
+            <ul class="task-list" id="dynamicChecklist">
+            </ul>
+
+            <button class="btn-end-shift" id="btnEndShift" onclick="finishShift()" disabled>
+                🔒 Conclua tarefas E envie a foto
+            </button>
+        </div>
+
+        <div id="managerScreen" class="hidden">
+            <button class="btn-logout" onclick="handleLogout()">Sair</button>
+            <h1>Mission Control</h1>
+            <p class="subtitle">Visão Geral da Equipe</p>
+            
+            <div id="notificationPanel" class="notification-panel">
+                🔔 Notificações recentes aparecerão aqui
+            </div>
+
+            <button class="btn-primary" onclick="loadManagerView()" style="margin-bottom: 20px; font-size: 0.9rem; padding: 10px;">🔄 Atualizar Dados</button>
+            <div id="managerContent"></div>
+        </div>
+
+    </div>
+
+    <div id="photoModal" class="modal">
+        <button class="close-modal" onclick="closeModal()">Fechar ✖</button>
+        <img id="modalImage" class="modal-content" src="" alt="Comprovação">
+    </div>
+
+    <canvas id="compressCanvas" class="hidden"></canvas>
+
+    <script>
+        const users = {
+            'bruna': { role: 'manager', pass: '123' },
+            'vinicius': { role: 'manager', pass: '123' },
+            'adrien': { role: 'group1', pass: '123' },
+            'lucas': { role: 'group1', pass: '123' },
+            'wesley': { role: 'group1', pass: '123' },
+            'betina': { role: 'group2', pass: '123' },
+            'andreia': { role: 'group2', pass: '123' },
+            'joao': { role: 'group2', pass: '123' }
+        };
+
+        const checklists = {
+            'group1': [
+                { id: 't1', text: 'Conferir Chopeira', photo: false },
+                { id: 't2', text: 'Abastecer Geladeira de refrigerante e Cerveja', photo: true },
+                { id: 't3', text: 'Erguer cadeiras', photo: false },
+                { id: 't4', text: 'Secar Louça', photo: false },
+                { id: 't5', text: 'Ligar Brinquedos', photo: false },
+                { id: 't6', text: 'Abrir o Caixa', photo: false },
+                { id: 't7', text: 'Repor Comandas', photo: false }
+            ],
+            'group2': [
+                { id: 't1', text: 'Mandar foto da geladeira', photo: true },
+                { id: 't2', text: 'Limpar a chapa', photo: false },
+                { id: 't3', text: 'Limpar bancadas', photo: false },
+                { id: 't4', text: 'Lavar panos de prato', photo: false },
+                { id: 't5', text: 'Fazer maionese', photo: false },
+                { id: 't6', text: 'Limpar as pias', photo: false },
+                { id: 't7', text: 'Limpar o chão', photo: false },
+                { id: 't8', text: 'Conferir embalagens', photo: false }
+            ]
+        };
+
+        let currentUser = null;
+        let currentUserGroup = null;
+
+        function handleLogin() {
+            const user = document.getElementById('usernameInput').value.toLowerCase().trim();
+            const pass = document.getElementById('passwordInput').value;
+
+            if (users[user] && users[user].pass === pass) {
+                currentUser = user;
+                currentUserGroup = users[user].role;
+                document.getElementById('loginScreen').classList.add('hidden');
+                
+                if (currentUserGroup === 'manager') {
+                    document.getElementById('managerScreen').classList.remove('hidden');
+                    loadManagerView();
+                } else {
+                    document.getElementById('employeeScreen').classList.remove('hidden');
+                    document.getElementById('empNameTitle').innerText = "Olá, " + user;
+                    renderEmployeeChecklist();
+                }
+            } else {
+                alert('Usuário ou senha incorretos!');
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            currentUserGroup = null;
+            document.getElementById('managerScreen').classList.add('hidden');
+            document.getElementById('employeeScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('usernameInput').value = '';
+            document.getElementById('passwordInput').value = '';
+        }
+
+        function renderEmployeeChecklist() {
+            const listElement = document.getElementById('dynamicChecklist');
+            listElement.innerHTML = '';
+            
+            const tasks = checklists[currentUserGroup];
+            const savedState = JSON.parse(localStorage.getItem('checklist_' + currentUser) || '{}');
+
+            tasks.forEach((task) => {
+                let html = '<li class="task-item"><input type="checkbox" id="' + task.id + '" class="task-check" onchange="saveChecklistState()" ' + (savedState[task.id] ? 'checked' : '') + '><label for="' + task.id + '">' + task.text + '</label></li>';
+                
+                if (task.photo) {
+                    const savedPhoto = localStorage.getItem('photo_' + currentUser + '_' + task.id);
+                    html += '<div class="photo-section"><h3>📷 Comprovação Visual Obrigatória</h3><div class="camera-input-wrapper"><input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event, \'' + task.id + '\')"></div><div id="status_' + task.id + '" class="photoStatus ' + (savedPhoto ? 'status-ok' : '') + '">' + (savedPhoto ? '✅ Foto salva no sistema!' : '❌ Nenhuma foto enviada') + '</div><img id="preview_' + task.id + '" class="employeePhotoPreview" src="' + (savedPhoto || '') + '" style="display: ' + (savedPhoto ? 'block' : 'none') + '"></div>';
+                }
+                
+                listElement.innerHTML += html;
+            });
+
+            checkExitCondition();
+        }
+
+        function saveChecklistState() {
+            const tasks = checklists[currentUserGroup];
+            const state = {};
+            tasks.forEach(task => {
+                state[task.id] = document.getElementById(task.id).checked;
+            });
+            localStorage.setItem('checklist_' + currentUser, JSON.stringify(state));
+            checkExitCondition();
+        }
+
+        function handlePhotoUpload(event, taskId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const status = document.getElementById('status_' + taskId);
+            status.innerHTML = '⏳ Comprimindo e salvando...';
+            status.classList.remove('status-ok');
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.getElementById('compressCanvas');
+                    const ctx = canvas.getContext('2d');
+                    const MAX_SIZE = 800;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_SIZE) { height = Math.round((height * MAX_SIZE) / width); width = MAX_SIZE; }
+                    } else {
+                        if (height > MAX_SIZE) { width = Math.round((width * MAX_SIZE) / height); height = MAX_SIZE; }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.7);
+
+                    try {
+                        localStorage.setItem('photo_' + currentUser + '_' + taskId, compressedDataUrl);
+                        status.innerHTML = '✅ Foto salva no sistema!';
+                        status.classList.add('status-ok');
+                        
+                        const preview = document.getElementById('preview_' + taskId);
+                        preview.src = compressedDataUrl;
+                        preview.style.display = 'block';
+                        
+                        checkExitCondition();
+                    } catch (error) {
+                        alert("Erro ao salvar. Espaço cheio.");
+                        status.innerHTML = '❌ Erro ao salvar foto';
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function checkExitCondition() {
+            const tasks = checklists[currentUserGroup];
+            let allChecked = true;
+            let allPhotosUploaded = true;
+
+            tasks.forEach(task => {
+                if (!document.getElementById(task.id).checked) allChecked = false;
+                if (task.photo && !localStorage.getItem('photo_' + currentUser + '_' + task.id)) allPhotosUploaded = false;
+            });
+            
+            const btn = document.getElementById('btnEndShift');
+            
+            if (allChecked && allPhotosUploaded) {
+                btn.disabled = false;
+                btn.classList.add('active');
+                btn.innerText = '🔓 BATER PONTO E SAIR';
+                localStorage.setItem('notificacao_' + currentUser, 'true');
+            } else {
+                btn.disabled = true;
+                btn.classList.remove('active');
+                btn.innerText = '🔒 Conclua tarefas E envie a foto';
+            }
+        }
+
+        function finishShift() {
+            const tasks = checklists[currentUserGroup];
+            tasks.forEach(task => {
+                if(task.photo) localStorage.removeItem('photo_' + currentUser + '_' + task.id);
+            });
+            localStorage.removeItem('checklist_' + currentUser);
+            localStorage.removeItem('notificacao_' + currentUser);
+            
+            alert('🎉 Turno encerrado com sucesso! Bom descanso.');
+            handleLogout();
+        }
+
+        function loadManagerView() {
+            const content = document.getElementById('managerContent');
+            const notifPanel = document.getElementById('notificationPanel');
+            content.innerHTML = '';
+            
+            let notificacoesAtivas = [];
+            const allEmployees = ['adrien', 'lucas', 'wesley', 'betina', 'andreia', 'joao'];
+            
+            allEmployees.forEach(emp => {
+                const group = users[emp].role;
+                const tasks = checklists[group];
+                const checklistData = JSON.parse(localStorage.getItem('checklist_' + emp) || '{}');
+                
+                let completedTasks = 0;
+                let hasAllPhotos = true;
+                let photoHtml = '';
+
+                tasks.forEach(task => {
+                    if(checklistData[task.id]) completedTasks++;
+                    
+                    if(task.photo) {
+                        const photoData = localStorage.getItem('photo_' + emp + '_' + task.id);
+                        if(photoData) {
+                            photoHtml += '<button class="btn-view-photo" onclick="viewPhoto(\'' + emp + '\', \'' + task.id + '\')">👁️ Ver Foto: ' + task.text + '</button>';
+                        } else {
+                            hasAllPhotos = false;
+                        }
+                    }
+                });
+                
+                if (localStorage.getItem('notificacao_' + emp) === 'true') {
+                    notificacoesAtivas.push('🔔 ' + emp.toUpperCase() + ' concluiu o turno 100%!');
+                }
+                
+                const card = document.createElement('div');
+                card.className = 'manager-card';
+                
+                if(completedTasks === tasks.length && hasAllPhotos) {
+                    card.style.borderLeftColor = '#4caf50';
+                } else if (completedTasks > 0) {
+                    card.style.borderLeftColor = '#ff6b35';
+                }
+                
+                let html = '<h3 style="text-transform: capitalize;">' + emp + ' <span class="role">' + (group === 'group1' ? 'Equipe 1' : 'Equipe 2') + '</span></h3>';
+                html += '<p class="progress-text">Tarefas concluídas: ' + completedTasks + '/' + tasks.length + '</p>';
+                
+                if (photoHtml !== '') {
+                    html += photoHtml;
+                } else {
+                    html += '<p style="color: #ff6b35; font-size: 0.9rem;">⏳ Aguardando fotos...</p>';
+                }
+                
+                card.innerHTML = html;
+                content.appendChild(card);
+            });
+
+            if (notificacoesAtivas.length > 0) {
+                notifPanel.innerHTML = notificacoesAtivas.join('<br><br>');
+                notifPanel.style.display = 'block';
+            } else {
+                notifPanel.style.display = 'none';
+            }
+        }
+
+        function viewPhoto(emp, taskId) {
+            const photoData = localStorage.getItem('photo_' + emp + '_' + taskId);
+            if (photoData) {
+                document.getElementById('modalImage').src = photoData;
+                document.getElementById('photoModal').style.display = 'flex';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('photoModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
